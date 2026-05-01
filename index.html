@@ -13,6 +13,11 @@
     
     <div class="container">
         <header class="header">
+            <div class="header-right">
+                <button class="settings-btn" onclick="openSettingsModal()">
+                    ⚙️ 设置
+                </button>
+            </div>
             <h1 class="title">韦特塔罗</h1>
             <p class="subtitle">探索命运的奥秘</p>
         </header>
@@ -240,6 +245,69 @@
             <div class="modal-card" id="modal-card-display">
             </div>
             <button class="modal-close" onclick="closeModal()">&times;</button>
+        </div>
+    </div>
+
+    <div class="settings-modal" id="settings-modal">
+        <div class="settings-modal-content">
+            <div class="settings-header">
+                <h3>⚙️ 设置</h3>
+                <button class="modal-close" onclick="closeSettingsModal()">&times;</button>
+            </div>
+            
+            <div class="settings-section">
+                <h4>🔑 小米 MiMo API 配置</h4>
+                <p class="settings-hint">配置 API Key 以使用 AI 智能解读功能</p>
+                
+                <div class="api-status" id="api-status">
+                    <span class="status-indicator" id="status-indicator"></span>
+                    <span id="status-text">未配置</span>
+                </div>
+                
+                <div class="api-input-group">
+                    <label for="api-key-input">API Key:</label>
+                    <input 
+                        type="password" 
+                        id="api-key-input" 
+                        class="api-key-input" 
+                        placeholder="请输入您的小米 MiMo API Key"
+                    >
+                    <button class="toggle-visibility" id="toggle-visibility" onclick="toggleApiKeyVisibility()">
+                        👁️
+                    </button>
+                </div>
+                
+                <div class="api-help">
+                    <p>📖 <strong>如何获取 API Key：</strong></p>
+                    <ol>
+                        <li>访问 <a href="https://platform.xiaomimimo.com" target="_blank">小米 MiMo 开放平台</a></li>
+                        <li>使用小米账号登录（没有可以注册）</li>
+                        <li>进入「控制台」→「API Keys」</li>
+                        <li>创建新的 API Key 并复制</li>
+                        <li>将 API Key 粘贴到上方输入框</li>
+                    </ol>
+                    <p class="api-note">💡 提示：新用户可以领取免费额度！</p>
+                </div>
+                
+                <div class="api-actions">
+                    <button class="btn btn-secondary" onclick="clearApiKey()">清除配置</button>
+                    <button class="btn btn-primary" onclick="saveApiKey()">保存配置</button>
+                </div>
+            </div>
+            
+            <div class="settings-section">
+                <h4>🎴 关于本程序</h4>
+                <p class="settings-hint">韦特塔罗占卜程序</p>
+                <ul class="about-list">
+                    <li>📊 包含完整的78张韦特塔罗牌数据</li>
+                    <li>🎯 支持4种经典牌阵</li>
+                    <li>🔮 详细的正逆位解读</li>
+                    <li>🤖 支持小米 MiMo AI 智能解读</li>
+                </ul>
+                <p class="disclaimer">
+                    ⚠️ <strong>免责声明：</strong>本程序仅供娱乐参考，塔罗占卜结果不应作为人生决策的唯一依据。命运掌握在自己手中。
+                </p>
+            </div>
         </div>
     </div>
 

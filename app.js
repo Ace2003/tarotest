@@ -52,37 +52,124 @@ const SPREADS = {
     }
 };
 
-const CARD_IMAGES = {
-    '愚者': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Rider%20Waite%20Tarot%20The%20Fool%20card%20-%20a%20young%20man%20standing%20on%20cliff%20edge%20with%20white%20dog%2C%20colorful%20clothes%2C%20sun%20in%20background%2C%20mystical%20style&image_size=portrait_4_3',
-    '魔术师': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Rider%20Waite%20Tarot%20The%20Magician%20card%20-%20man%20standing%20at%20table%20with%20wand%20cup%20sword%20pentacle%2C%20infinity%20symbol%20above%20head%2C%20mystical%20style&image_size=portrait_4_3',
-    '女祭司': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Rider%20Waite%20Tarot%20The%20High%20Priestess%20card%20-%20woman%20sitting%20between%20two%20pillars%20with%20scroll%2C%20moon%20at%20feet%2C%20mystical%20style&image_size=portrait_4_3',
-    '皇后': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Rider%20Waite%20Tarot%20The%20Empress%20card%20-%20woman%20sitting%20on%20throne%20in%20nature%2C%20wheat%20fields%2C%20river%2C%20pregnant%2C%20mystical%20style&image_size=portrait_4_3',
-    '皇帝': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Rider%20Waite%20Tarot%20The%20Emperor%20card%20-%20man%20sitting%20on%20stone%20throne%20with%20armor%2C%20scepter%20and%20globe%2C%20mystical%20style&image_size=portrait_4_3',
-    '教皇': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Rider%20Waite%20Tarot%20The%20Hierophant%20card%20-%20religious%20figure%20sitting%20on%20throne%20with%20triple%20crown%2C%20two%20followers%20kneeling%2C%20mystical%20style&image_size=portrait_4_3',
-    '恋人': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Rider%20Waite%20Tarot%20The%20Lovers%20card%20-%20naked%20man%20and%20woman%20with%20angel%20above%2C%20garden%20of%20Eden%2C%20tree%20of%20life%2C%20mystical%20style&image_size=portrait_4_3',
-    '战车': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Rider%20Waite%20Tarot%20The%20Chariot%20card%20-%20armored%20warrior%20in%20chariot%20pulled%20by%20two%20sphinxes%2C%20city%20in%20background%2C%20mystical%20style&image_size=portrait_4_3',
-    '力量': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Rider%20Waite%20Tarot%20Strength%20card%20-%20woman%20gently%20closing%20lions%20mouth%2C%20infinity%20symbol%20above%20head%2C%20flowers%20around%2C%20mystical%20style&image_size=portrait_4_3',
-    '隐士': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Rider%20Waite%20Tarot%20The%20Hermit%20card%20-%20old%20man%20standing%20on%20mountain%20with%20lantern%20and%20staff%2C%20snowy%20peaks%2C%20mystical%20style&image_size=portrait_4_3',
-    '命运之轮': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Rider%20Waite%20Tarot%20Wheel%20of%20Fortune%20card%20-%20large%20wheel%20with%20TARO%20letters%2C%20four%20mythical%20creatures%20at%20corners%2C%20mystical%20style&image_size=portrait_4_3',
-    '正义': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Rider%20Waite%20Tarot%20Justice%20card%20-%20woman%20sitting%20on%20throne%20with%20scales%20and%20sword%2C%20red%20robes%2C%20crown%2C%20mystical%20style&image_size=portrait_4_3',
-    '倒吊人': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Rider%20Waite%20Tarot%20The%20Hanged%20Man%20card%20-%20man%20hanging%20upside%20down%20from%20tree%2C%20halo%20around%20head%2C%20calm%20expression%2C%20mystical%20style&image_size=portrait_4_3',
-    '死亡': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Rider%20Waite%20Tarot%20Death%20card%20-%20skeleton%20on%20white%20horse%20with%20flag%20showing%20rose%2C%20people%20bowing%2C%20mystical%20style&image_size=portrait_4_3',
-    '节制': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Rider%20Waite%20Tarot%20Temperance%20card%20-%20angel%20pouring%20water%20between%20two%20cups%2C%20one%20foot%20in%20water%20one%20on%20land%2C%20rainbow%20path%2C%20mystical%20style&image_size=portrait_4_3',
-    '恶魔': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Rider%20Waite%20Tarot%20The%20Devil%20card%20-%20horned%20goat%20like%20figure%20with%20wings%2C%20naked%20man%20and%20woman%20chained%2C%20torch%2C%20mystical%20style&image_size=portrait_4_3',
-    '塔': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Rider%20Waite%20Tarot%20The%20Tower%20card%20-%20tower%20struck%20by%20lightning%2C%20people%20falling%20from%20windows%2C%20crown%20falling%2C%20dark%20storm%2C%20mystical%20style&image_size=portrait_4_3',
-    '星星': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Rider%20Waite%20Tarot%20The%20Star%20card%20-%20naked%20woman%20kneeling%20by%20pool%20pouring%20water%2C%20large%20star%20and%20seven%20smaller%20stars%20in%20sky%2C%20mystical%20style&image_size=portrait_4_3',
-    '月亮': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Rider%20Waite%20Tarot%20The%20Moon%20card%20-%20large%20moon%20with%20face%20in%20sky%2C%20dog%20and%20wolf%20howling%2C%20crayfish%20emerging%20from%20water%2C%20towers%2C%20mystical%20style&image_size=portrait_4_3',
-    '太阳': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Rider%20Waite%20Tarot%20The%20Sun%20card%20-%20large%20bright%20sun%20with%20rays%2C%20naked%20child%20on%20white%20horse%2C%20sunflowers%20on%20wall%2C%20mystical%20style&image_size=portrait_4_3',
-    '审判': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Rider%20Waite%20Tarot%20Judgement%20card%20-%20angel%20blowing%20trumpet%20in%20sky%2C%20people%20rising%20from%20graves%20with%20arms%20outstretched%2C%20mystical%20style&image_size=portrait_4_3',
-    '世界': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Rider%20Waite%20Tarot%20The%20World%20card%20-%20naked%20woman%20dancing%20in%20laurel%20wreath%2C%20four%20mythical%20creatures%20at%20corners%2C%20wand%20in%20hand%2C%20mystical%20style&image_size=portrait_4_3'
-};
+function getElementSymbol(element) {
+    const symbols = {
+        '火': '🔥',
+        '水': '💧',
+        '风': '🌬️',
+        '土': '🌍'
+    };
+    return symbols[element] || '✨';
+}
 
-function getCardImage(cardName) {
-    if (CARD_IMAGES[cardName]) {
-        return CARD_IMAGES[cardName];
+function getSuitSymbol(suit) {
+    const symbols = {
+        'wands': '🔥',
+        'cups': '💧',
+        'swords': '⚔️',
+        'pentacles': '💰'
+    };
+    return symbols[suit] || '✨';
+}
+
+function getSuitName(suit) {
+    const names = {
+        'wands': '权杖',
+        'cups': '圣杯',
+        'swords': '宝剑',
+        'pentacles': '星币'
+    };
+    return names[suit] || '';
+}
+
+function createCardSVG(card) {
+    if (!card) {
+        return '';
     }
-    const encodedName = encodeURIComponent(`Rider Waite Tarot ${cardName} card mystical style`);
-    return `https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=${encodedName}&image_size=portrait_4_3`;
+    
+    const name = card.name || '未知';
+    const nameEn = card.nameEn || '';
+    const element = card.element || '';
+    const elementSymbol = getElementSymbol(element);
+    const suit = card.suit || '';
+    const suitSymbol = getSuitSymbol(suit);
+    const keywords = card.keywords ? card.keywords.join('、') : '';
+    const type = card.type || '';
+    const typeName = type === 'major' ? '大阿卡那' : (getSuitName(suit) || '小阿卡那');
+    
+    const bgGradient = type === 'major' 
+        ? 'linear-gradient(135deg, #4c1d95, #7c3aed, #5b21b6)' 
+        : (suit === 'wands' ? 'linear-gradient(135deg, #991b1b, #dc2626, #b91c1c)'
+        : suit === 'cups' ? 'linear-gradient(135deg, #1e3a8a, #2563eb, #1d4ed8)'
+        : suit === 'swords' ? 'linear-gradient(135deg, #374151, #6b7280, #4b5563)'
+        : 'linear-gradient(135deg, #78350f, #b45309, #92400e)');
+
+    const svg = `data:image/svg+xml,${encodeURIComponent(`
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 440">
+    <defs>
+        <linearGradient id="cardBg" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#4c1d95;stop-opacity:1" />
+            <stop offset="50%" style="stop-color:#6d28d9;stop-opacity:1" />
+            <stop offset="100%" style="stop-color:#4c1d95;stop-opacity:1" />
+        </linearGradient>
+        <linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#fbbf24;stop-opacity:1" />
+            <stop offset="50%" style="stop-color:#f59e0b;stop-opacity:1" />
+            <stop offset="100%" style="stop-color:#fbbf24;stop-opacity:1" />
+        </linearGradient>
+        <filter id="glow">
+            <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+            <feMerge>
+                <feMergeNode in="coloredBlur"/>
+                <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+        </filter>
+    </defs>
+    
+    <rect x="5" y="5" width="270" height="430" rx="15" fill="url(#cardBg)" stroke="#fbbf24" stroke-width="3"/>
+    
+    <circle cx="140" cy="220" r="120" fill="none" stroke="rgba(251,191,36,0.3)" stroke-width="1"/>
+    <circle cx="140" cy="220" r="100" fill="none" stroke="rgba(251,191,36,0.2)" stroke-width="1"/>
+    <circle cx="140" cy="220" r="80" fill="none" stroke="rgba(251,191,36,0.15)" stroke-width="1"/>
+    
+    <polygon points="140,30 160,60 120,60" fill="url(#goldGradient)" filter="url(#glow)"/>
+    <polygon points="140,410 160,380 120,380" fill="url(#goldGradient)" filter="url(#glow)"/>
+    <polygon points="30,220 60,200 60,240" fill="url(#goldGradient)" filter="url(#glow)"/>
+    <polygon points="250,220 220,200 220,240" fill="url(#goldGradient)" filter="url(#glow)"/>
+    
+    <text x="140" y="90" text-anchor="middle" fill="#fbbf24" font-family="serif" font-size="24" font-weight="bold" filter="url(#glow)">${name}</text>
+    <text x="140" y="115" text-anchor="middle" fill="rgba(196,181,253,0.8)" font-family="serif" font-size="12">${nameEn}</text>
+    
+    <text x="140" y="145" text-anchor="middle" fill="#fbbf24" font-family="serif" font-size="36" filter="url(#glow)">${elementSymbol}</text>
+    
+    <rect x="40" y="170" width="200" height="120" rx="10" fill="rgba(0,0,0,0.3)" stroke="rgba(251,191,36,0.5)" stroke-width="1"/>
+    
+    <text x="140" y="205" text-anchor="middle" fill="#fbbf24" font-family="serif" font-size="14">【${typeName}】</text>
+    <text x="140" y="235" text-anchor="middle" fill="#c4b5fd" font-family="serif" font-size="12" filter="url(#glow)">元素：${element} ${elementSymbol}</text>
+    ${suit ? `<text x="140" y="255" text-anchor="middle" fill="#c4b5fd" font-family="serif" font-size="12">花色：${getSuitName(suit)} ${suitSymbol}</text>` : ''}
+    
+    <text x="140" y="320" text-anchor="middle" fill="#fbbf24" font-family="serif" font-size="13">关键词</text>
+    <text x="140" y="345" text-anchor="middle" fill="#c4b5fd" font-family="serif" font-size="11">${keywords}</text>
+    
+    <rect x="25" y="370" width="230" height="50" rx="8" fill="rgba(251,191,36,0.1)" stroke="rgba(251,191,36,0.3)" stroke-width="1"/>
+    <text x="140" y="400" text-anchor="middle" fill="#a78bfa" font-family="serif" font-size="10">韦特塔罗 · Rider Waite Tarot</text>
+</svg>
+`)}`;
+    
+    return svg;
+}
+
+function getCardImage(cardName, card) {
+    if (card) {
+        return createCardSVG(card);
+    }
+    
+    return `data:image/svg+xml,${encodeURIComponent(`
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 440">
+    <rect x="5" y="5" width="270" height="430" rx="15" fill="#4c1d95" stroke="#fbbf24" stroke-width="3"/>
+    <text x="140" y="220" text-anchor="middle" fill="#fbbf24" font-family="serif" font-size="28">${cardName || '塔罗牌'}</text>
+</svg>
+`)}`;
 }
 
 document.addEventListener('DOMContentLoaded', function() {
@@ -303,7 +390,7 @@ function renderSelectedCards() {
                         <div class="card-back" style="width: 100%; height: 100%;"></div>
                     </div>
                     <div class="selected-card-front">
-                        <img src="${getCardImage(selectedCard.card.name)}" alt="${selectedCard.card.name}" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 140 220%22><rect fill=%22%234c1d95%22 width=%22140%22 height=%22220%22/><text x=%2270%22 y=%22110%22 text-anchor=%22middle%22 fill=%22%23fbbf24%22 font-size=%2214%22>${encodeURIComponent(selectedCard.card.name)}</text></svg>'">
+                        <img src="${getCardImage(selectedCard.card.name, selectedCard.card)}" alt="${selectedCard.card.name}">
                         ${selectedCard.reversed ? '<div class="card-reversed-badge">逆位</div>' : ''}
                     </div>
                 </div>
@@ -364,7 +451,7 @@ function renderSpreadDisplay() {
         
         cardEl.innerHTML = `
             <div class="${imageClass}">
-                <img src="${getCardImage(selectedCard.card.name)}" alt="${selectedCard.card.name}" onerror="this.parentElement.innerHTML='<div style=\\'padding:20px;text-align:center;color:#fbbf24;\\'>${encodeURIComponent(selectedCard.card.name)}</div>'">
+                <img src="${getCardImage(selectedCard.card.name, selectedCard.card)}" alt="${selectedCard.card.name}">
             </div>
             <div class="result-card-name">${selectedCard.card.name}</div>
             <div class="result-card-position">${selectedCard.position.name}</div>
@@ -488,9 +575,8 @@ function openCardModal(selectedCard) {
     const modalCard = document.getElementById('modal-card-display');
     
     modalCard.innerHTML = `
-        <img src="${getCardImage(selectedCard.card.name)}" alt="${selectedCard.card.name}" 
-             style="width:100%;transform:${selectedCard.reversed ? 'rotate(180deg)' : 'none'}"
-             onerror="this.parentElement.innerHTML='<div style=\\'padding:40px;text-align:center;background:#4c1d95;color:#fbbf24;font-size:24px;\\'>${encodeURIComponent(selectedCard.card.name)}${selectedCard.reversed ? ' (逆位)' : ' (正位)'}</div>'">
+        <img src="${getCardImage(selectedCard.card.name, selectedCard.card)}" alt="${selectedCard.card.name}" 
+             style="width:100%;transform:${selectedCard.reversed ? 'rotate(180deg)' : 'none'}">
     `;
     
     modal.classList.add('active');
@@ -715,9 +801,91 @@ async function getAIInterpretation() {
     }
 }
 
+function openSettingsModal() {
+    const modal = document.getElementById('settings-modal');
+    modal.classList.add('active');
+    
+    const apiKeyInput = document.getElementById('api-key-input');
+    if (MIMO_API_KEY) {
+        apiKeyInput.value = MIMO_API_KEY;
+    }
+    
+    updateApiStatus();
+}
+
+function closeSettingsModal() {
+    const modal = document.getElementById('settings-modal');
+    modal.classList.remove('active');
+}
+
+function updateApiStatus() {
+    const statusIndicator = document.getElementById('status-indicator');
+    const statusText = document.getElementById('status-text');
+    
+    if (MIMO_API_KEY && MIMO_API_KEY.trim() !== '') {
+        statusIndicator.classList.add('configured');
+        statusText.textContent = '已配置';
+    } else {
+        statusIndicator.classList.remove('configured');
+        statusText.textContent = '未配置';
+    }
+}
+
+function toggleApiKeyVisibility() {
+    const input = document.getElementById('api-key-input');
+    const toggleBtn = document.getElementById('toggle-visibility');
+    
+    if (input.type === 'password') {
+        input.type = 'text';
+        toggleBtn.textContent = '🙈';
+    } else {
+        input.type = 'password';
+        toggleBtn.textContent = '👁️';
+    }
+}
+
+function saveApiKey() {
+    const apiKeyInput = document.getElementById('api-key-input');
+    const newApiKey = apiKeyInput.value.trim();
+    
+    if (newApiKey === '') {
+        alert('请输入有效的 API Key');
+        return;
+    }
+    
+    MIMO_API_KEY = newApiKey;
+    localStorage.setItem('mimo_api_key', newApiKey);
+    
+    updateApiStatus();
+    
+    alert('API Key 已保存！');
+}
+
+function clearApiKey() {
+    if (confirm('确定要清除 API Key 配置吗？')) {
+        MIMO_API_KEY = '';
+        localStorage.removeItem('mimo_api_key');
+        
+        const apiKeyInput = document.getElementById('api-key-input');
+        apiKeyInput.value = '';
+        
+        updateApiStatus();
+        
+        alert('API Key 已清除！');
+    }
+}
+
+document.getElementById('settings-modal').addEventListener('click', function(e) {
+    if (e.target === this) {
+        closeSettingsModal();
+    }
+});
+
 document.addEventListener('DOMContentLoaded', function() {
     const savedApiKey = localStorage.getItem('mimo_api_key');
     if (savedApiKey) {
         MIMO_API_KEY = savedApiKey;
     }
+    
+    updateApiStatus();
 });
