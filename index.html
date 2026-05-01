@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>韦特塔罗 - 神秘占卜</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="stars" id="stars"></div>
+    <div class="nebula"></div>
+    
+    <div class="container">
+        <header class="header">
+            <h1 class="title">韦特塔罗</h1>
+            <p class="subtitle">探索命运的奥秘</p>
+        </header>
+
+        <main class="main-content">
+            <section id="welcome-section" class="section active">
+                <div class="intro-card">
+                    <h2>欢迎来到神秘的塔罗世界</h2>
+                    <p>韦特塔罗牌是世界上最流行的塔罗牌系统之一，由亚瑟·爱德华·韦特于1910年设计。78张牌分为22张大阿卡那和56张小阿卡那，每张牌都蕴含着丰富的象征意义。</p>
+                    <p>在开始占卜前，请静下心来，专注于你想要询问的问题。塔罗会给你指引，但最终的命运掌握在你自己手中。</p>
+                    <button class="btn btn-primary" onclick="startReading()">开始占卜</button>
+                </div>
+            </section>
+
+            <section id="question-section" class="section">
+                <div class="card">
+                    <h2>请告诉我你的问题</h2>
+                    <p class="hint">问题越具体，答案越清晰。请以开放的心态提问。</p>
+                    
+                    <div class="question-categories">
+                        <h3>选择问题类型（可选）：</h3>
+                        <div class="category-grid">
+                            <button class="category-btn" data-category="爱情" onclick="selectCategory(this)">💕 爱情</button>
+                            <button class="category-btn" data-category="事业" onclick="selectCategory(this)">💼 事业</button>
+                            <button class="category-btn" data-category="财运" onclick="selectCategory(this)">💰 财运</button>
+                            <button class="category-btn" data-category="健康" onclick="selectCategory(this)">🏥 健康</button>
+                            <button class="category-btn" data-category="人际关系" onclick="selectCategory(this)">👥 人际关系</button>
+                            <button class="category-btn" data-category="其他" onclick="selectCategory(this)">✨ 其他</button>
+                        </div>
+                    </div>
+
+                    <div class="question-input-wrapper">
+                        <textarea 
+                            id="question-input" 
+                            class="question-input" 
+                            placeholder="例如：我和他/她的未来发展如何？我应该接受这份工作吗？"
+                            rows="3"
+                        ></textarea>
+                    </div>
+
+                    <div class="btn-group">
+                        <button class="btn btn-secondary" onclick="goBack('welcome-section')">返回</button>
+                        <button class="btn btn-primary" onclick="goToSpread()">继续</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="spread-section" class="section">
+                <div class="card">
+                    <h2>选择牌阵</h2>
+                    <p class="hint">不同的牌阵适合不同的问题，请选择最适合你问题的牌阵。</p>
+                    
+                    <div class="spread-grid">
+                        <div class="spread-card" onclick="selectSpread('one')">
+                            <div class="spread-icon">1</div>
+                            <h3>单张牌阵</h3>
+                            <p>适合简单的问题或日常指引，快速获取答案。</p>
+                            <span class="spread-tag">简单快捷</span>
+                        </div>
+                        
+                        <div class="spread-card" onclick="selectSpread('time')">
+                            <div class="spread-icon">3</div>
+                            <h3>时间流牌阵</h3>
+                            <p>过去、现在、未来，分析事件的发展脉络。</p>
+                            <span class="spread-tag">适合发展分析</span>
+                        </div>
+                        
+                        <div class="spread-card" onclick="selectSpread('mind')">
+                            <div class="spread-icon">3</div>
+                            <h3>身心灵牌阵</h3>
+                            <p>意识层、潜意识、灵性指引，深层自我探索。</p>
+                            <span class="spread-tag">适合内心探索</span>
+                        </div>
+                        
+                        <div class="spread-card" onclick="selectSpread('celtic')">
+                            <div class="spread-icon">10</div>
+                            <h3>凯尔特十字</h3>
+                            <p>最经典的牌阵，深入探讨问题的各方面。</p>
+                            <span class="spread-tag">专业深度</span>
+                        </div>
+                    </div>
+
+                    <div class="btn-group">
+                        <button class="btn btn-secondary" onclick="goBack('question-section')">返回</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="shuffle-section" class="section">
+                <div class="card">
+                    <h2>静心冥想</h2>
+                    <p class="hint" id="meditation-hint">请闭上眼睛，深呼吸三次，在心中默念你的问题...</p>
+                    
+                    <div class="shuffle-container">
+                        <div class="deck-wrapper">
+                            <div class="deck" id="deck">
+                                <div class="card-back top-card"></div>
+                                <div class="card-back"></div>
+                                <div class="card-back"></div>
+                                <div class="card-back"></div>
+                                <div class="card-back"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="shuffle-steps">
+                            <div class="step active" id="step1">
+                                <div class="step-number">1</div>
+                                <div class="step-content">
+                                    <h4>静心冥想</h4>
+                                    <p>专注于你的问题</p>
+                                </div>
+                            </div>
+                            <div class="step" id="step2">
+                                <div class="step-number">2</div>
+                                <div class="step-content">
+                                    <h4>点击洗牌</h4>
+                                    <p>让牌充分混合</p>
+                                </div>
+                            </div>
+                            <div class="step" id="step3">
+                                <div class="step-number">3</div>
+                                <div class="step-content">
+                                    <h4>抽牌</h4>
+                                    <p>选择牌阵所需的牌</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="meditation-timer" id="meditation-timer">
+                        <div class="timer-circle" id="timer-circle">
+                            <svg viewBox="0 0 100 100">
+                                <circle cx="50" cy="50" r="45" class="timer-bg"></circle>
+                                <circle cx="50" cy="50" r="45" class="timer-progress" id="timer-progress"></circle>
+                            </svg>
+                            <span class="timer-text" id="timer-text">10</span>
+                        </div>
+                        <button class="btn btn-primary" id="shuffle-btn" onclick="startShuffle()" style="display:none;">开始洗牌</button>
+                    </div>
+
+                    <div class="btn-group" id="shuffle-nav" style="display:none;">
+                        <button class="btn btn-secondary" onclick="goBack('spread-section')">返回</button>
+                        <button class="btn btn-primary" onclick="goToDraw()">抽牌</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="draw-section" class="section">
+                <div class="card">
+                    <h2>请选择 <span id="cards-needed">3</span> 张牌</h2>
+                    <p class="hint">点击牌堆随机选择，或直接选择你感应的位置。</p>
+                    
+                    <div class="draw-container">
+                        <div class="deck-area">
+                            <div class="draw-deck" id="draw-deck" onclick="drawCard()">
+                                <div class="card-back"></div>
+                                <div class="card-count" id="card-count">78 张</div>
+                            </div>
+                            <p class="deck-hint">点击抽牌</p>
+                        </div>
+                        
+                        <div class="selected-cards" id="selected-cards">
+                        </div>
+                    </div>
+
+                    <div class="btn-group" id="draw-nav" style="display:none;">
+                        <button class="btn btn-secondary" onclick="goBack('shuffle-section')">返回</button>
+                        <button class="btn btn-primary" onclick="goToReading()">查看解读</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="reading-section" class="section">
+                <div class="card reading-card">
+                    <h2>占卜结果</h2>
+                    
+                    <div class="question-summary" id="question-summary">
+                        <span class="question-label">问题：</span>
+                        <span id="user-question"></span>
+                    </div>
+
+                    <div class="spread-display" id="spread-display">
+                    </div>
+
+                    <div class="interpretation-section">
+                        <h3>详细解读</h3>
+                        
+                        <div class="card-interpretations" id="card-interpretations">
+                        </div>
+
+                        <div class="comprehensive-interpretation" id="comprehensive-interpretation">
+                            <h4>综合解读</h4>
+                            <div class="interpretation-content" id="interpretation-content">
+                            </div>
+                        </div>
+
+                        <div class="ai-interpretation" id="ai-interpretation" style="display:none;">
+                            <h4>🤖 AI 智能解读</h4>
+                            <div class="ai-loading" id="ai-loading">
+                                <div class="loading-spinner"></div>
+                                <p>正在连接小米 Mimo AI 进行深度分析...</p>
+                            </div>
+                            <div class="ai-content" id="ai-content" style="display:none;">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="btn-group">
+                        <button class="btn btn-secondary" onclick="goBack('draw-section')">重新抽牌</button>
+                        <button class="btn btn-primary" onclick="restartReading()">重新占卜</button>
+                        <button class="btn btn-primary" id="ai-btn" onclick="getAIInterpretation()" style="display:none;">获取AI解读</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>韦特塔罗占卜仅供娱乐参考，命运掌握在自己手中。</p>
+            <p class="api-note">如需使用小米 Mimo AI 智能解读，请配置 API Key。</p>
+        </footer>
+    </div>
+
+    <div class="card-modal" id="card-modal">
+        <div class="modal-content">
+            <div class="modal-card" id="modal-card-display">
+            </div>
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+        </div>
+    </div>
+
+    <script src="tarot-data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
