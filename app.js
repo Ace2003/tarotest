@@ -97,62 +97,88 @@ function createCardSVG(card) {
     const type = card.type || '';
     const typeName = type === 'major' ? '大阿卡那' : (getSuitName(suit) || '小阿卡那');
     
-    const bgGradient = type === 'major' 
-        ? 'linear-gradient(135deg, #4c1d95, #7c3aed, #5b21b6)' 
-        : (suit === 'wands' ? 'linear-gradient(135deg, #991b1b, #dc2626, #b91c1c)'
-        : suit === 'cups' ? 'linear-gradient(135deg, #1e3a8a, #2563eb, #1d4ed8)'
-        : suit === 'swords' ? 'linear-gradient(135deg, #374151, #6b7280, #4b5563)'
-        : 'linear-gradient(135deg, #78350f, #b45309, #92400e)');
+    let bgColors;
+    let accentColor;
+    
+    if (type === 'major') {
+        bgColors = ['#1a0a2e', '#2d1b4e', '#1a0a2e'];
+        accentColor = '#fbbf24';
+    } else if (suit === 'wands') {
+        bgColors = ['#2a0a0a', '#4a1a1a', '#2a0a0a'];
+        accentColor = '#f97316';
+    } else if (suit === 'cups') {
+        bgColors = ['#0a1a2a', '#1a3a5a', '#0a1a2a'];
+        accentColor = '#3b82f6';
+    } else if (suit === 'swords') {
+        bgColors = ['#0a0a1a', '#2a2a3a', '#0a0a1a'];
+        accentColor = '#94a3b8';
+    } else {
+        bgColors = ['#1a150a', '#3a2a1a', '#1a150a'];
+        accentColor = '#eab308';
+    }
 
     const svg = `data:image/svg+xml,${encodeURIComponent(`
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 440">
     <defs>
         <linearGradient id="cardBg" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" style="stop-color:#4c1d95;stop-opacity:1" />
-            <stop offset="50%" style="stop-color:#6d28d9;stop-opacity:1" />
-            <stop offset="100%" style="stop-color:#4c1d95;stop-opacity:1" />
+            <stop offset="0%" style="stop-color:${bgColors[0]};stop-opacity:1" />
+            <stop offset="50%" style="stop-color:${bgColors[1]};stop-opacity:1" />
+            <stop offset="100%" style="stop-color:${bgColors[2]};stop-opacity:1" />
         </linearGradient>
         <linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" style="stop-color:#fbbf24;stop-opacity:1" />
             <stop offset="50%" style="stop-color:#f59e0b;stop-opacity:1" />
             <stop offset="100%" style="stop-color:#fbbf24;stop-opacity:1" />
         </linearGradient>
+        <linearGradient id="accentGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:${accentColor};stop-opacity:1" />
+            <stop offset="100%" style="stop-color:${accentColor};stop-opacity:0.8" />
+        </linearGradient>
         <filter id="glow">
-            <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+            <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
             <feMerge>
                 <feMergeNode in="coloredBlur"/>
                 <feMergeNode in="SourceGraphic"/>
             </feMerge>
         </filter>
+        <pattern id="starPattern" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+            <circle cx="10" cy="10" r="1" fill="rgba(251,191,36,0.3)"/>
+        </pattern>
     </defs>
     
-    <rect x="5" y="5" width="270" height="430" rx="15" fill="url(#cardBg)" stroke="#fbbf24" stroke-width="3"/>
+    <rect x="5" y="5" width="270" height="430" rx="15" fill="url(#cardBg)" stroke="${accentColor}" stroke-width="2"/>
     
-    <circle cx="140" cy="220" r="120" fill="none" stroke="rgba(251,191,36,0.3)" stroke-width="1"/>
-    <circle cx="140" cy="220" r="100" fill="none" stroke="rgba(251,191,36,0.2)" stroke-width="1"/>
-    <circle cx="140" cy="220" r="80" fill="none" stroke="rgba(251,191,36,0.15)" stroke-width="1"/>
+    <rect x="12" y="12" width="256" height="416" rx="12" fill="none" stroke="rgba(251,191,36,0.3)" stroke-width="1"/>
+    <rect x="20" y="20" width="240" height="400" rx="8" fill="url(#starPattern)" fill-opacity="0.3"/>
     
-    <polygon points="140,30 160,60 120,60" fill="url(#goldGradient)" filter="url(#glow)"/>
-    <polygon points="140,410 160,380 120,380" fill="url(#goldGradient)" filter="url(#glow)"/>
-    <polygon points="30,220 60,200 60,240" fill="url(#goldGradient)" filter="url(#glow)"/>
-    <polygon points="250,220 220,200 220,240" fill="url(#goldGradient)" filter="url(#glow)"/>
+    <rect x="20" y="20" width="240" height="80" rx="8" fill="rgba(0,0,0,0.4)" stroke="${accentColor}" stroke-width="1"/>
     
-    <text x="140" y="90" text-anchor="middle" fill="#fbbf24" font-family="serif" font-size="24" font-weight="bold" filter="url(#glow)">${name}</text>
-    <text x="140" y="115" text-anchor="middle" fill="rgba(196,181,253,0.8)" font-family="serif" font-size="12">${nameEn}</text>
+    <text x="140" y="55" text-anchor="middle" fill="${accentColor}" font-family="serif" font-size="22" font-weight="bold" filter="url(#glow)">${name}</text>
+    <text x="140" y="80" text-anchor="middle" fill="rgba(196,181,253,0.9)" font-family="serif" font-size="12" font-style="italic">${nameEn}</text>
     
-    <text x="140" y="145" text-anchor="middle" fill="#fbbf24" font-family="serif" font-size="36" filter="url(#glow)">${elementSymbol}</text>
+    <rect x="30" y="110" width="220" height="180" rx="10" fill="rgba(0,0,0,0.5)" stroke="${accentColor}" stroke-width="1.5"/>
     
-    <rect x="40" y="170" width="200" height="120" rx="10" fill="rgba(0,0,0,0.3)" stroke="rgba(251,191,36,0.5)" stroke-width="1"/>
+    <circle cx="140" cy="200" r="50" fill="none" stroke="${accentColor}" stroke-width="2" opacity="0.5"/>
+    <circle cx="140" cy="200" r="35" fill="none" stroke="${accentColor}" stroke-width="1" opacity="0.3"/>
     
-    <text x="140" y="205" text-anchor="middle" fill="#fbbf24" font-family="serif" font-size="14">【${typeName}】</text>
-    <text x="140" y="235" text-anchor="middle" fill="#c4b5fd" font-family="serif" font-size="12" filter="url(#glow)">元素：${element} ${elementSymbol}</text>
-    ${suit ? `<text x="140" y="255" text-anchor="middle" fill="#c4b5fd" font-family="serif" font-size="12">花色：${getSuitName(suit)} ${suitSymbol}</text>` : ''}
+    <text x="140" y="195" text-anchor="middle" fill="${accentColor}" font-family="serif" font-size="48" filter="url(#glow)">${elementSymbol}</text>
+    <text x="140" y="225" text-anchor="middle" fill="rgba(251,191,36,0.8)" font-family="serif" font-size="12">${typeName}</text>
+    ${element ? `<text x="140" y="260" text-anchor="middle" fill="#c4b5fd" font-family="serif" font-size="11">元素：${element}</text>` : ''}
+    ${suit ? `<text x="140" y="280" text-anchor="middle" fill="#c4b5fd" font-family="serif" font-size="11">${getSuitName(suit)} ${suitSymbol}</text>` : ''}
     
-    <text x="140" y="320" text-anchor="middle" fill="#fbbf24" font-family="serif" font-size="13">关键词</text>
-    <text x="140" y="345" text-anchor="middle" fill="#c4b5fd" font-family="serif" font-size="11">${keywords}</text>
+    <rect x="30" y="300" width="220" height="70" rx="8" fill="rgba(0,0,0,0.4)" stroke="${accentColor}" stroke-width="1"/>
     
-    <rect x="25" y="370" width="230" height="50" rx="8" fill="rgba(251,191,36,0.1)" stroke="rgba(251,191,36,0.3)" stroke-width="1"/>
-    <text x="140" y="400" text-anchor="middle" fill="#a78bfa" font-family="serif" font-size="10">韦特塔罗 · Rider Waite Tarot</text>
+    <text x="140" y="325" text-anchor="middle" fill="${accentColor}" font-family="serif" font-size="12" font-weight="bold">【关键词】</text>
+    <text x="140" y="348" text-anchor="middle" fill="#c4b5fd" font-family="serif" font-size="10">${keywords}</text>
+    
+    <rect x="20" y="380" width="240" height="40" rx="6" fill="rgba(251,191,36,0.1)" stroke="rgba(251,191,36,0.4)" stroke-width="1"/>
+    
+    <text x="140" y="405" text-anchor="middle" fill="#a78bfa" font-family="serif" font-size="10">韦特塔罗 · Rider Waite Tarot</text>
+    
+    <polygon points="140,20 150,35 130,35" fill="url(#goldGradient)" filter="url(#glow)"/>
+    <polygon points="140,420 150,405 130,405" fill="url(#goldGradient)" filter="url(#glow)"/>
+    <polygon points="20,220 35,210 35,230" fill="url(#goldGradient)" filter="url(#glow)"/>
+    <polygon points="260,220 245,210 245,230" fill="url(#goldGradient)" filter="url(#glow)"/>
 </svg>
 `)}`;
     
@@ -624,9 +650,253 @@ document.getElementById('card-modal').addEventListener('click', function(e) {
     }
 });
 
-let MIMO_API_KEY = localStorage.getItem('mimo_api_key') || '';
-const MIMO_API_URL = 'https://api.xiaomimimo.com/v1/chat/completions';
-const MIMO_MODEL = 'mimo-v2-flash';
+const API_CONFIG = {
+    mimo: {
+        baseUrl: 'https://api.xiaomimimo.com/v1',
+        defaultModel: 'mimo-v2-flash',
+        models: ['mimo-v2-flash', 'mimo-v2-pro'],
+        authHeader: 'api-key'
+    },
+    openai: {
+        baseUrl: 'https://api.openai.com/v1',
+        defaultModel: 'gpt-3.5-turbo',
+        models: ['gpt-3.5-turbo', 'gpt-4', 'gpt-4o'],
+        authHeader: 'Authorization'
+    },
+    custom: {
+        baseUrl: '',
+        defaultModel: '',
+        models: [],
+        authHeader: 'Authorization'
+    }
+};
+
+function loadApiConfig() {
+    const provider = localStorage.getItem('api_provider') || 'mimo';
+    const baseUrl = localStorage.getItem('api_base_url') || API_CONFIG[provider].baseUrl;
+    const apiKey = localStorage.getItem('api_key') || '';
+    const model = localStorage.getItem('api_model') || API_CONFIG[provider].defaultModel;
+    const customModel = localStorage.getItem('api_custom_model') || '';
+    
+    return {
+        provider,
+        baseUrl,
+        apiKey,
+        model,
+        customModel
+    };
+}
+
+function saveApiConfig(config) {
+    localStorage.setItem('api_provider', config.provider);
+    localStorage.setItem('api_base_url', config.baseUrl);
+    localStorage.setItem('api_key', config.apiKey);
+    localStorage.setItem('api_model', config.model);
+    if (config.customModel !== undefined) {
+        localStorage.setItem('api_custom_model', config.customModel);
+    }
+}
+
+function getCurrentModel() {
+    const config = loadApiConfig();
+    if (config.model === 'custom' && config.customModel) {
+        return config.customModel;
+    }
+    return config.model;
+}
+
+function getApiUrl() {
+    const config = loadApiConfig();
+    let baseUrl = config.baseUrl;
+    if (!baseUrl) {
+        baseUrl = API_CONFIG[config.provider].baseUrl;
+    }
+    if (!baseUrl.endsWith('/')) {
+        baseUrl += '/';
+    }
+    return baseUrl + 'chat/completions';
+}
+
+function getAuthHeaders() {
+    const config = loadApiConfig();
+    const providerConfig = API_CONFIG[config.provider];
+    
+    if (providerConfig.authHeader === 'Authorization') {
+        return {
+            'Authorization': `Bearer ${config.apiKey}`
+        };
+    } else {
+        return {
+            'api-key': config.apiKey
+        };
+    }
+}
+
+function updateApiProvider() {
+    const providerSelect = document.getElementById('api-provider-select');
+    const provider = providerSelect.value;
+    const baseUrlInput = document.getElementById('api-base-url');
+    const modelSelect = document.getElementById('api-model-select');
+    
+    baseUrlInput.value = API_CONFIG[provider].baseUrl;
+    
+    modelSelect.innerHTML = '';
+    
+    const config = API_CONFIG[provider];
+    
+    if (config.models.length > 0) {
+        config.models.forEach(model => {
+            const option = document.createElement('option');
+            option.value = model;
+            option.textContent = model;
+            modelSelect.appendChild(option);
+        });
+        
+        const customOption = document.createElement('option');
+        customOption.value = 'custom';
+        customOption.textContent = '自定义';
+        modelSelect.appendChild(customOption);
+    } else {
+        const customOption = document.createElement('option');
+        customOption.value = 'custom';
+        customOption.textContent = '自定义';
+        modelSelect.appendChild(customOption);
+    }
+    
+    onModelChange();
+}
+
+function onModelChange() {
+    const modelSelect = document.getElementById('api-model-select');
+    const customModelGroup = document.getElementById('custom-model-group');
+    
+    if (modelSelect.value === 'custom') {
+        customModelGroup.style.display = 'block';
+    } else {
+        customModelGroup.style.display = 'none';
+    }
+}
+
+function restoreDefaults() {
+    if (confirm('确定要恢复默认配置吗？')) {
+        localStorage.removeItem('api_provider');
+        localStorage.removeItem('api_base_url');
+        localStorage.removeItem('api_key');
+        localStorage.removeItem('api_model');
+        localStorage.removeItem('api_custom_model');
+        
+        const providerSelect = document.getElementById('api-provider-select');
+        providerSelect.value = 'mimo';
+        
+        updateApiProvider();
+        
+        document.getElementById('api-key-input').value = '';
+        
+        alert('已恢复默认配置！');
+    }
+}
+
+function openSettingsModal() {
+    const modal = document.getElementById('settings-modal');
+    modal.classList.add('active');
+    
+    const config = loadApiConfig();
+    
+    const providerSelect = document.getElementById('api-provider-select');
+    providerSelect.value = config.provider;
+    
+    updateApiProvider();
+    
+    const baseUrlInput = document.getElementById('api-base-url');
+    baseUrlInput.value = config.baseUrl || API_CONFIG[config.provider].baseUrl;
+    
+    const apiKeyInput = document.getElementById('api-key-input');
+    apiKeyInput.value = config.apiKey;
+    
+    const modelSelect = document.getElementById('api-model-select');
+    if (config.model && config.model !== 'custom') {
+        modelSelect.value = config.model;
+    } else {
+        modelSelect.value = 'custom';
+    }
+    
+    const customModelInput = document.getElementById('custom-model-input');
+    customModelInput.value = config.customModel || '';
+    
+    onModelChange();
+    
+    updateApiStatus();
+}
+
+function saveApiKey() {
+    const providerSelect = document.getElementById('api-provider-select');
+    const baseUrlInput = document.getElementById('api-base-url');
+    const apiKeyInput = document.getElementById('api-key-input');
+    const modelSelect = document.getElementById('api-model-select');
+    const customModelInput = document.getElementById('custom-model-input');
+    
+    const config = {
+        provider: providerSelect.value,
+        baseUrl: baseUrlInput.value.trim(),
+        apiKey: apiKeyInput.value.trim(),
+        model: modelSelect.value,
+        customModel: customModelInput.value.trim()
+    };
+    
+    if (!config.baseUrl && config.provider !== 'custom') {
+        config.baseUrl = API_CONFIG[config.provider].baseUrl;
+    }
+    
+    if (!config.baseUrl) {
+        alert('请输入 API Base URL');
+        return;
+    }
+    
+    if (!config.apiKey) {
+        alert('请输入 API Key');
+        return;
+    }
+    
+    if (config.model === 'custom' && !config.customModel) {
+        alert('请输入自定义模型名称');
+        return;
+    }
+    
+    saveApiConfig(config);
+    
+    updateApiStatus();
+    
+    alert('配置已保存！');
+}
+
+function clearApiKey() {
+    if (confirm('确定要清除 API 配置吗？')) {
+        const apiKeyInput = document.getElementById('api-key-input');
+        apiKeyInput.value = '';
+        
+        const config = loadApiConfig();
+        config.apiKey = '';
+        saveApiConfig(config);
+        
+        updateApiStatus();
+        
+        alert('API Key 已清除！');
+    }
+}
+
+function updateApiStatus() {
+    const config = loadApiConfig();
+    const statusIndicator = document.getElementById('status-indicator');
+    const statusText = document.getElementById('status-text');
+    
+    if (config.apiKey && config.apiKey.trim() !== '' && config.baseUrl && config.baseUrl.trim() !== '') {
+        statusIndicator.classList.add('configured');
+        statusText.textContent = '已配置';
+    } else {
+        statusIndicator.classList.remove('configured');
+        statusText.textContent = '未配置';
+    }
+}
 
 function getTodayDate() {
     const today = new Date();
@@ -692,18 +962,27 @@ ${index + 1}. 【${selectedCard.position.name}】位置（${selectedCard.positio
 }
 
 async function callMiMoAPI(prompt) {
-    if (!MIMO_API_KEY) {
-        const apiKey = prompt('请输入您的小米 MiMo API Key：\n\n（获取方式：访问 https://platform.xiaomimimo.com 注册并创建API Key）');
-        if (!apiKey) {
-            throw new Error('需要API Key才能使用AI解读功能');
-        }
-        MIMO_API_KEY = apiKey.trim();
-        localStorage.setItem('mimo_api_key', MIMO_API_KEY);
+    const config = loadApiConfig();
+    
+    if (!config.apiKey || !config.baseUrl) {
+        openSettingsModal();
+        throw new Error('请先在设置中配置 API');
     }
 
-    const systemPrompt = `你是MiMo，是小米公司研发的AI智能助手，同时也是一位专业的塔罗牌占卜师。
+    const apiUrl = getApiUrl();
+    const authHeaders = getAuthHeaders();
+    const model = getCurrentModel();
+    
+    const config2 = loadApiConfig();
+    let providerName = 'AI';
+    if (config2.provider === 'mimo') {
+        providerName = '小米 MiMo';
+    } else if (config2.provider === 'openai') {
+        providerName = 'OpenAI';
+    }
+
+    const systemPrompt = `你是一位专业的塔罗牌占卜师，同时也是${providerName}研发的AI智能助手。
 今天的日期：${getTodayDate()}
-你的知识截止日期是2024年12月。
 
 你精通韦特塔罗牌系统，了解78张牌（22张大阿卡那和56张小阿卡那）的详细含义，包括正位和逆位的解读。你熟悉各种牌阵的使用方法和位置意义。
 
@@ -716,14 +995,14 @@ async function callMiMoAPI(prompt) {
 
 请用中文回答。`;
 
-    const response = await fetch(MIMO_API_URL, {
+    const response = await fetch(apiUrl, {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',
-            'api-key': MIMO_API_KEY
+            ...authHeaders
         },
         body: JSON.stringify({
-            model: MIMO_MODEL,
+            model: model,
             messages: [
                 {
                     role: 'system',
@@ -745,11 +1024,12 @@ async function callMiMoAPI(prompt) {
         const errorData = await response.json().catch(() => ({}));
         
         if (response.status === 401) {
-            localStorage.removeItem('mimo_api_key');
-            MIMO_API_KEY = '';
+            const config3 = loadApiConfig();
+            config3.apiKey = '';
+            saveApiConfig(config3);
             throw new Error('API Key无效或已过期，请重新输入');
         } else if (response.status === 402) {
-            throw new Error('API余额不足，请前往小米MiMo平台充值');
+            throw new Error('API余额不足，请前往API平台充值');
         } else if (response.status === 429) {
             throw new Error('请求过于频繁，请稍后再试');
         } else {

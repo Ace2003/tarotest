@@ -256,12 +256,31 @@
             </div>
             
             <div class="settings-section">
-                <h4>🔑 小米 MiMo API 配置</h4>
-                <p class="settings-hint">配置 API Key 以使用 AI 智能解读功能</p>
+                <h4>🔑 AI API 配置</h4>
+                <p class="settings-hint">配置 API 以使用 AI 智能解读功能</p>
                 
                 <div class="api-status" id="api-status">
                     <span class="status-indicator" id="status-indicator"></span>
                     <span id="status-text">未配置</span>
+                </div>
+                
+                <div class="api-input-group">
+                    <label for="api-provider-select">API 提供商:</label>
+                    <select id="api-provider-select" class="api-select" onchange="updateApiProvider()">
+                        <option value="mimo">小米 MiMo (默认)</option>
+                        <option value="openai">OpenAI</option>
+                        <option value="custom">自定义</option>
+                    </select>
+                </div>
+                
+                <div class="api-input-group">
+                    <label for="api-base-url">API Base URL:</label>
+                    <input 
+                        type="text" 
+                        id="api-base-url" 
+                        class="api-key-input" 
+                        placeholder="例如: https://api.xiaomimimo.com/v1"
+                    >
                 </div>
                 
                 <div class="api-input-group">
@@ -270,26 +289,57 @@
                         type="password" 
                         id="api-key-input" 
                         class="api-key-input" 
-                        placeholder="请输入您的小米 MiMo API Key"
+                        placeholder="请输入您的 API Key"
                     >
                     <button class="toggle-visibility" id="toggle-visibility" onclick="toggleApiKeyVisibility()">
                         👁️
                     </button>
                 </div>
                 
+                <div class="api-input-group">
+                    <label for="api-model-select">模型名称:</label>
+                    <select id="api-model-select" class="api-select" onchange="onModelChange()">
+                        <option value="mimo-v2-flash">mimo-v2-flash (小米 MiMo)</option>
+                        <option value="mimo-v2-pro">mimo-v2-pro (小米 MiMo)</option>
+                        <option value="gpt-3.5-turbo">gpt-3.5-turbo (OpenAI)</option>
+                        <option value="gpt-4">gpt-4 (OpenAI)</option>
+                        <option value="gpt-4o">gpt-4o (OpenAI)</option>
+                        <option value="custom">自定义</option>
+                    </select>
+                </div>
+                
+                <div class="api-input-group" id="custom-model-group" style="display:none;">
+                    <label for="custom-model-input">自定义模型:</label>
+                    <input 
+                        type="text" 
+                        id="custom-model-input" 
+                        class="api-key-input" 
+                        placeholder="请输入模型名称"
+                    >
+                </div>
+                
                 <div class="api-help">
-                    <p>📖 <strong>如何获取 API Key：</strong></p>
+                    <p>📖 <strong>小米 MiMo API 配置：</strong></p>
                     <ol>
                         <li>访问 <a href="https://platform.xiaomimimo.com" target="_blank">小米 MiMo 开放平台</a></li>
                         <li>使用小米账号登录（没有可以注册）</li>
                         <li>进入「控制台」→「API Keys」</li>
                         <li>创建新的 API Key 并复制</li>
                         <li>将 API Key 粘贴到上方输入框</li>
+                        <li>API Base URL: <code style="background:rgba(0,0,0,0.3);padding:2px 6px;border-radius:4px;">https://api.xiaomimimo.com/v1</code></li>
+                        <li>默认模型: <code style="background:rgba(0,0,0,0.3);padding:2px 6px;border-radius:4px;">mimo-v2-flash</code></li>
                     </ol>
                     <p class="api-note">💡 提示：新用户可以领取免费额度！</p>
+                    
+                    <p style="margin-top:1rem;">📖 <strong>OpenAI API 配置：</strong></p>
+                    <ol>
+                        <li>API Base URL: <code style="background:rgba(0,0,0,0.3);padding:2px 6px;border-radius:4px;">https://api.openai.com/v1</code></li>
+                        <li>模型可选: gpt-3.5-turbo, gpt-4, gpt-4o 等</li>
+                    </ol>
                 </div>
                 
                 <div class="api-actions">
+                    <button class="btn btn-secondary" onclick="restoreDefaults()">恢复默认</button>
                     <button class="btn btn-secondary" onclick="clearApiKey()">清除配置</button>
                     <button class="btn btn-primary" onclick="saveApiKey()">保存配置</button>
                 </div>
